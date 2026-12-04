@@ -1,0 +1,23 @@
+CC = gcc
+CFLAGS = -Iinclude
+AR = ar
+ARFLAGS = rcs
+
+TARGET = main-v1
+LIB = lib/libcal.a
+
+OBJS = lib/add.o lib/sub.o
+
+$(TARGET): src/main.c $(LIB)
+	$(CC) $(CFLAGS) $< -Llib -lcal -o $@
+
+lib/%.o: lib/%.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(LIB): $(OBJS)
+	$(AR) $(ARFLAGS) $@ $^
+
+clean:
+	rm -f lib/.o lib/.a main main-v1
+
+.PHONY: clean
